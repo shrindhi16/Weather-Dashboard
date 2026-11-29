@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Shrinidhi">
+  <meta name="description" content="Real-time Weather Dashboard built with asynchronous JavaScript, Fetch API, and RESTful JSON data parsing.">
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>Weather Dashboard</h1>
+      <button id="theme-toggle" type="button" aria-label="Toggle color theme">🌙</button>
+    </header>
+
+    <form id="weather-form">
+      <input 
+        type="text" 
+        id="city-input" 
+        aria-label="Enter city name"
+        placeholder="Search city (e.g., London, Tokyo, Paris)..." 
+        autocomplete="off" 
+        required
+      >
+      <button type="submit">Search 🔍</button>
+    </form>
+
+    <div id="status-message" class="status-message hidden" role="alert"></div>
+
+    <section id="weather-result" class="weather-card hidden" aria-live="polite">
+      <div class="location-header">
+        <h2 id="city-name">--</h2>
+        <span id="weather-condition" class="condition-badge">--</span>
+      </div>
+
+      <div class="temp-display">
+        <span id="weather-icon" class="weather-icon" aria-hidden="true">⛅</span>
+        <span id="temperature">--°C</span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <span class="metric-label">Humidity</span>
+          <span id="humidity" class="metric-value">--%</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Wind Speed</span>
+          <span id="wind-speed" class="metric-value">-- km/h</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Feels Like</span>
+          <span id="feels-like" class="metric-value">--°C</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Powered by Open-Meteo REST API</p>
+      <p class="author-credit">Built by Shrinidhi</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
